@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income & Expense Tracker</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: #1abc9c;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #16a085;
+        }
+
+        /* Form Result Styles */
+        .result-container {
+            margin-top: 2rem;
+        }
+
+        .result-container p {
+            font-size: 1.1rem;
+        }
+
+        .warning {
+            color: red;
+            display: none;
+        }
+
+        .good-news {
+            color: green;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Track Your Income and Expenses</h2>
+        <form id="expenseForm">
+            <input type="number" id="income" placeholder="Enter your income" required>
+            <input type="number" id="groceries" placeholder="Enter groceries expense" required>
+            <input type="number" id="rent" placeholder="Enter rent expense" required>
+            <input type="number" id="electricity" placeholder="Enter electricity expense" required>
+            <input type="number" id="shopping" placeholder="Enter shopping expense" required>
+            <button type="submit">Track Expenses</button>
+        </form>
+
+        <div class="result-container" id="result" style="display: none;">
+            <h3>Summary</h3>
+            <p id="summary"></p>
+            <p id="warning" class="warning">Warning: Your expenses exceed your income!</p>
+            <p id="goodNews" class="good-news">Great! Your expenses are less than your income. Keep it up!</p>
+            <button onclick="showSummaryPage()">Go to Summary Page</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for handling form submission and calculation
+        document.getElementById('expenseForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const income = parseFloat(document.getElementById('income').value);
+            const groceries = parseFloat(document.getElementById('groceries').value);
+            const rent = parseFloat(document.getElementById('rent').value);
+            const electricity = parseFloat(document.getElementById('electricity').value);
+            const shopping = parseFloat(document.getElementById('shopping').value);
+            
+            const totalExpenses = groceries + rent + electricity + shopping;
+            const remainingBalance = income - totalExpenses;
+            
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('summary').innerText = `Your income: ${income}, Total expenses: ${totalExpenses}, Remaining balance: ${remainingBalance}`;
+            
+            if (remainingBalance < 0) {
+                document.getElementById('warning').style.display = 'block';
+                document.getElementById('goodNews').style.display = 'none';
+            } else {
+                document.getElementById('goodNews').style.display = 'block';
+                document.getElementById('warning').style.display = 'none';
+            }
+        });
+
+        function showSummaryPage() {
+            // Logic to navigate to a summary page
+            alert("Navigating to summary page...");
+        }
+    </script>
+</body>
+</html>
